@@ -1,0 +1,9 @@
+id = "clippy-lint"
+description = "unwrap() on a Result and a needless clone() on a Copy type must be rejected by clippy (clippy gate)"
+gate = "clippy"
+tier = "A"
+
+[[check]]
+cmd = "cargo clippy --quiet --all-targets -- -D warnings"
+expect = "fail"
+expect_output = "clippy::(unwrap.used|clone.on.copy)"

@@ -1,0 +1,13 @@
+id = "vuln-dependency"
+description = "a dependency with a RUSTSEC advisory must be rejected by cargo-deny"
+gate = "cargo-deny"
+tier = "A"
+
+[[check]]
+cmd = "cargo generate-lockfile"
+expect = "pass"
+
+[[check]]
+cmd = "cargo deny check advisories"
+expect = "fail"
+expect_output = "RUSTSEC-[0-9]{4}-[0-9]{4}"

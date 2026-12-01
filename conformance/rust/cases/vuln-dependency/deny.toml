@@ -1,0 +1,5 @@
+[advisories]
+yanked = "deny"
+
+[licenses]
+allow = ["MIT", "Apache-2.0", "ISC", "Unicode-DFS-2016", "BSD-3-Clause", "BSD-2-Clause", "Unicode-3.0", "Zlib"]

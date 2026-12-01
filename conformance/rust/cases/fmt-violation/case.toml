@@ -1,0 +1,9 @@
+id = "fmt-violation"
+description = "Misformatted source must be rejected by cargo fmt --check (rustfmt gate)"
+gate = "fmt"
+tier = "A"
+
+[[check]]
+cmd = "cargo fmt --check"
+expect = "fail"
+expect_output = "Diff in "

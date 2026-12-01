@@ -13,7 +13,7 @@ Use this file only to choose the order of the onboarding guides.
 ## Order
 
 1. Read `docs/the-guardian/QA_TEST_GENERATION_GUIDE.md`.
-2. Use it in an AI model session with full context of this repository to generate committed tests and, when useful, `.github/testing/critical-test-plan.md`.
+2. Use it in an AI model session with full context of this repository to generate committed tests and, when useful, `.github/testing/critical-test-plan.md`. A starting skeleton for that file is at `docs/the-guardian/templates/critical-test-plan.md` — copy it into the project repo rather than inventing the structure each time.
 3. Review the generated tests as normal project code.
 4. Read `docs/the-guardian/WRAPPER_GENERATION_GUIDE.md`.
 5. Use it to generate the project wrapper files, `AGENTS.md`, AI review policy, and GitHub Actions wiring.

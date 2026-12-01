@@ -1,0 +1,10 @@
+[package]
+name = "vuln-dependency"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+chrono = "=0.4.19"
+
+[workspace]

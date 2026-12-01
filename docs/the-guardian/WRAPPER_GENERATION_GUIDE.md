@@ -36,7 +36,7 @@ GitHub loads the workflow definition from the central repository, but the workfl
 actions/checkout checks out the project repository
 secrets and variables come from the project repository or its GitHub organization
 status checks appear on the project pull request
-the AI review step reads the project's AGENTS.md and .github/ai-review/review-policy.yml
+the AI review step reads the project's AGENTS.md and .github/codex/review-policy.yml
 test commands run against the project code
 Docker builds use the project's Dockerfiles and manifests
 deployments use the project's environment variables and cloud permissions
@@ -67,12 +67,12 @@ Prefer this structure:
 ```text
 AGENTS.md
 .github/
-  ai-review/
+  codex/
     review-policy.yml
   policies/
     dependency-review.yml
   workflows/
-    ai-review.yml
+    codex-review.yml
     ci.yml
     security.yml
     scorecard.yml
@@ -92,7 +92,7 @@ If files with these names already exist, inspect them first. Do not overwrite ex
 
 ```text
 .github/workflows/platform-ci.yml
-.github/workflows/platform-ai-review.yml
+.github/workflows/platform-codex-review.yml
 .github/workflows/platform-security.yml
 .github/workflows/platform-scorecard.yml
 .github/workflows/platform-release-dev.yml
@@ -273,7 +273,7 @@ If no critical test plan exists, do not generate tests from this wrapper guide. 
 Create:
 
 ```text
-.github/ai-review/review-policy.yml
+.github/codex/review-policy.yml
 ```
 
 Use a structure like:
@@ -335,7 +335,7 @@ Only include profiles that match real repository paths.
 Create:
 
 ```text
-.github/workflows/ai-review.yml
+.github/workflows/codex-review.yml
 ```
 
 Use:
@@ -353,12 +353,12 @@ permissions:
   issues: write
 
 jobs:
-  ai-review:
+  codex-review:
     if: github.event.pull_request.draft == false
-    uses: cube-digital/the-guardian/.github/workflows/ai-pr-review.yml@v1
+    uses: cube-digital/the-guardian/.github/workflows/codex-pr-review.yml@v1
     with:
       instructions-file: AGENTS.md
-      review-policy-file: .github/ai-review/review-policy.yml
+      review-policy-file: .github/codex/review-policy.yml
       review-profile: strict
       high-risk-paths: |
         .github/workflows/**
@@ -368,7 +368,7 @@ jobs:
       model: ""
       effort: ""
     secrets:
-      AI_PROVIDER_API_KEY: ${{ secrets.AI_PROVIDER_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
 ```
 
 Replace `high-risk-paths` and `local-verification-command` with values from the repository analysis.
@@ -570,7 +570,7 @@ After creating files:
 3. Search for stale or wrong platform names:
 
 ```bash
-rg -n "Qodo|qodo|CodeRabbit|coderabbit|engineering-platform|reusable-ai-review|reusable-python|reusable-security|reusable-docker|trivy-scan-path|package-manager|coverage-command" .
+rg -n "Qodo|qodo|CodeRabbit|coderabbit|engineering-platform|reusable-ai-review|reusable-python|reusable-security|reusable-docker|trivy-scan-path|package-manager|coverage-command|ai-pr-review\.yml|AI_PROVIDER_API_KEY|ai-review/review-policy" .
 ```
 
 4. Search for placeholders:

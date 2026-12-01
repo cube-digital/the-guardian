@@ -1,0 +1,20 @@
+id = "clean"
+description = "A clean, idiomatic crate must pass every Tier-A gate"
+gate = "all"
+tier = "A"
+
+[[check]]
+cmd = "cargo fmt --check"
+expect = "pass"
+
+[[check]]
+cmd = "cargo clippy --quiet --all-targets -- -D warnings"
+expect = "pass"
+
+[[check]]
+cmd = "cargo test --quiet"
+expect = "pass"
+
+[[check]]
+cmd = "cargo deny check"
+expect = "pass"

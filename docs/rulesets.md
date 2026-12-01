@@ -19,6 +19,8 @@ Recommended rules:
 - Require status checks:
   - `Django Quality Gate` for Django projects.
   - `Security Gate`.
+  - `Rust Quality Gate` and `Cargo Deny` for Rust projects that use `rust-ci.yml`. Mark both as required. A gate that is not required does not need to report for a pull request to merge.
+  - When a wrapper workflow calls a reusable workflow, GitHub reports the check name as `<caller job id> / <job name>`, for example `rust / Rust Quality Gate`. Require that exact name.
 - Require branches to be up to date before merging if your team can tolerate the extra queue time.
 - Block force pushes.
 - Block branch deletion.

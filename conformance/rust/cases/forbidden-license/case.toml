@@ -1,0 +1,9 @@
+id = "forbidden-license"
+description = "a dependency with an AGPL license must be rejected by a permissive allow-list"
+gate = "cargo-deny"
+tier = "A"
+
+[[check]]
+cmd = "cargo deny check licenses"
+expect = "fail"
+expect_output = "AGPL"

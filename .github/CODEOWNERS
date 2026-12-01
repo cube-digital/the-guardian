@@ -1,0 +1,10 @@
+# Code owners for The Guardian.
+# Replace @cube-digital/platform-engineering with the real team handle before merging.
+
+# Default owners for everything in this repo.
+*                               @cube-digital/platform-engineering
+
+# Extra scrutiny on the files that gate every consuming repo's merges.
+/.github/workflows/             @cube-digital/platform-engineering
+/policies/                      @cube-digital/platform-engineering
+/docs/the-guardian/             @cube-digital/platform-engineering

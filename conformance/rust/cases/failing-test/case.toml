@@ -1,0 +1,9 @@
+id = "failing-test"
+description = "A false assertion in a #[test] must fail cargo test (test gate)"
+gate = "test"
+tier = "A"
+
+[[check]]
+cmd = "cargo test --quiet"
+expect = "fail"
+expect_output = "assertion|test result: FAILED"

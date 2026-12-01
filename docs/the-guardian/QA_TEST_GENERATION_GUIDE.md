@@ -157,3 +157,15 @@ A generated test is not complete unless it satisfies all of the following:
 7. Will every test I generate satisfy the Quality Bar checklist above?
 
 If the answer to any of these is "no," go back and resolve it before writing test code — this is what separates a QA-grade test suite from an AI-generated coverage number.
+
+---
+
+## Phase 6 — Maintaining the Suite
+
+Generation is not the end state. Once a project is onboarded, apply this phase on every subsequent change:
+
+- **Quarantine, don't delete, a flaky test.** Mark it skipped with a linked issue and a deadline; a flaky test that's silently deleted takes its Tier 1 coverage with it.
+- **Re-tier on change, not on a schedule.** When a PR touches a Tier 1 surface (Phase 1), confirm its existing tests still cover the new behavior before merging — don't wait for a quarterly audit.
+- **Watch for coverage drift**, not just coverage percentage: a new endpoint, webhook, or background job added without a corresponding entry in `.github/testing/critical-test-plan.md` is a gap, even if the overall coverage number held steady.
+- **Treat `.github/testing/critical-test-plan.md` as a living document.** Update it in the same PR that adds or removes a Tier 1 surface; a stale plan is worse than no plan because it's trusted.
+- **Periodically sanity-check the suite's bug-catching power**: revert a recent real fix locally and confirm its test fails; if it doesn't, the regression test for that fix is missing or weak.
